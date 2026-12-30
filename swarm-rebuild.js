@@ -438,6 +438,9 @@
     if (b) { e.preventDefault(); replay(); }
   });
 
+  // Imprimir o guardar en PDF: sin esto, lo que aún no se construyó sale en blanco.
+  window.addEventListener("beforeprint", skipAll);
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
   // Para pruebas: estado público mínimo.

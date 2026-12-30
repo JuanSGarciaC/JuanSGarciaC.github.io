@@ -217,3 +217,23 @@ footer button { font: inherit; color: var(--accent-ink); background: none; borde
   .aurora::before, .aurora::after { animation: none; }
   .timeline::after { transform: none; }
 }
+
+/* ---------- impresión y PDF: fondo claro, una columna y sin los adornos de pantalla */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff; --paper: #fff; --paper-2: #fff; --ink: #0f172a; --body: #1e293b; --muted: #475569;
+    --line: #cbd5e1; --accent-ink: #1d4ed8; --teal: #0f766e; --shadow: none;
+  }
+  body { background-image: none; font-size: 11pt; }
+  .aurora, .toc, .card figure, #progress, #sr-ui, #sr-bar, [data-sr-replay] { display: none !important; }
+  .layout { display: block; width: auto; }
+  .side { position: static; height: auto; padding: 0; overflow: visible; }
+  .content { padding-top: 24px; }
+  section { padding-bottom: 20px; }
+  .card { display: block; }
+  .card, .panel, .job { break-inside: avoid; }
+  .btn, .note { color: var(--ink) !important; background: none !important; }
+  h2, h3 { break-after: avoid; }
+  [data-sr-root] * { opacity: 1 !important; transition: none !important; }
+}
